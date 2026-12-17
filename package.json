@@ -1,0 +1,37 @@
+{
+  "name": "vectorial-anchored-verdicts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:engine": "python3 -m unittest discover -s tests",
+    "eval": "cd engine && python3 -m verdict.evaluate && python3 -m verdict.paired && python3 -m verdict.examples",
+    "check": "python3 -m unittest discover -s tests && cd engine && python3 -m verdict.evaluate --tests 150 --resamples 40 --plan-tests 40 --plan-pilots 2 --out /tmp/vectorial-eval-subset.json && cd .. && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.1.1",
+    "@fontsource/ibm-plex-sans": "5.1.1",
+    "@radix-ui/react-slot": "1.1.1",
+    "@radix-ui/react-toggle-group": "1.1.1",
+    "@radix-ui/react-tooltip": "1.1.6",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "0.469.0",
+    "motion": "11.15.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwind-merge": "2.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.8",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.3.4",
+    "tailwindcss": "4.1.8",
+    "typescript": "5.7.3",
+    "vite": "6.0.7"
+  }
+}
