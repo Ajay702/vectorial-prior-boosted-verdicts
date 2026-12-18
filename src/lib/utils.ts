@@ -27,3 +27,10 @@ export function int(n: number) {
 export function times(x: number) {
   return x.toFixed(2) + "×";
 }
+
+/** Odds ratio as a signed relative change, e.g. 1.23 -> "+23%". */
+export function orPct(or: number, digits = 0) {
+  if (!Number.isFinite(or)) return or > 0 ? "+∞" : "−100%";
+  const v = (or - 1) * 100;
+  return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(digits) + "%";
+}

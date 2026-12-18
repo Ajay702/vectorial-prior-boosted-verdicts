@@ -1,14 +1,12 @@
 import { Loader2 } from "lucide-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useResults } from "@/lib/data";
-import { Hero } from "@/sections/Hero";
-import { Problem } from "@/sections/Problem";
-import { Example } from "@/sections/Example";
-import { Results } from "@/sections/Results";
-import { Guardrails } from "@/sections/Guardrails";
-import { Planner } from "@/sections/Planner";
-import { Twins } from "@/sections/Twins";
-import { Limits } from "@/sections/Limits";
+import { Hero, Problem } from "@/sections/Intro";
+import { Playground } from "@/sections/Playground";
+import { Measured } from "@/sections/Measured";
+import { Stress } from "@/sections/Stress";
+import { Forecast } from "@/sections/Forecast";
+import { Misses, Plug } from "@/sections/Plug";
 
 export default function App() {
   const state = useResults();
@@ -16,7 +14,7 @@ export default function App() {
     <TooltipProvider delayDuration={150}>
       <div className="mx-auto max-w-[1100px] px-8">
         <nav className="flex h-14 items-center justify-between border-b border-line text-sm">
-          <span className="font-medium">Anchored verdicts</span>
+          <span className="font-medium">Prior-boosted A/B verdicts</span>
           <span className="text-muted">Unofficial demo for Vectorial, built from public information</span>
         </nav>
         {state.status === "loading" && (
@@ -38,18 +36,18 @@ export default function App() {
           <main>
             <Hero data={state.data} />
             <Problem data={state.data} />
-            <Example data={state.data} />
-            <Results data={state.data} />
-            <Guardrails data={state.data} />
-            <Planner data={state.data} />
-            <Twins data={state.data} />
-            <Limits />
+            <Playground data={state.data} />
+            <Measured data={state.data} />
+            <Stress data={state.data} />
+            <Forecast data={state.data} />
+            <Misses data={state.data} />
+            <Plug data={state.data} />
             <footer className="border-t border-line py-10 text-sm text-muted">
               Data: The Upworthy Research Archive (Matias, Munger, Le Quere and Ebersole, Scientific Data 2021,{" "}
               <a className="text-accent hover:underline" href="https://doi.org/10.1038/s41597-021-00934-7">
                 doi:10.1038/s41597-021-00934-7
               </a>
-              ), CC BY 4.0. Not affiliated with Vectorial or Upworthy. Engine and evaluation code: MIT.
+              ), CC BY 4.0. Code MIT. Not affiliated with Vectorial; SAPIENS is their product and is not used here.
             </footer>
           </main>
         )}

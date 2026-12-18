@@ -1,5 +1,5 @@
 {
-  "name": "vectorial-anchored-verdicts",
+  "name": "vectorial-prior-boosted-verdicts",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -7,9 +7,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test:engine": "python3 -m unittest discover -s tests",
-    "eval": "cd engine && python3 -m verdict.evaluate && python3 -m verdict.paired && python3 -m verdict.examples",
-    "check": "python3 -m unittest discover -s tests && cd engine && python3 -m verdict.evaluate --tests 150 --resamples 40 --plan-tests 40 --plan-pilots 2 --out /tmp/vectorial-eval-subset.json && cd .. && npm run build"
+    "test": "vitest run",
+    "eval": "node engine/scripts/evaluate.ts",
+    "verdict": "node engine/scripts/verdict.ts",
+    "check": "vitest run && node engine/scripts/evaluate.ts --seeds 40 --forecast-sims 100 --check --out /tmp/vectorial-check && npm run build"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.1.1",
@@ -27,11 +28,16 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.1.8",
+    "@types/node": "24.10.1",
     "@types/react": "18.3.18",
     "@types/react-dom": "18.3.5",
     "@vitejs/plugin-react": "4.3.4",
     "tailwindcss": "4.1.8",
     "typescript": "5.7.3",
-    "vite": "6.0.7"
+    "vite": "6.0.7",
+    "vitest": "3.2.6"
+  },
+  "engines": {
+    "node": ">=23.6"
   }
 }

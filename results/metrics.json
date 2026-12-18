@@ -1,0 +1,2350 @@
+{
+ "generated": "2026-12-18",
+ "config": {
+  "alpha": 0.05,
+  "seeds": 200,
+  "peekEvery": 100,
+  "fixedN": 22374,
+  "forecastSims": 300
+ },
+ "data": {
+  "testsRaw": 4873,
+  "srmDropped": 1050,
+  "singleArm": 9,
+  "noTextPair": 1856,
+  "kept": 1958,
+  "calibrationTests": 986,
+  "heldOutTests": 972,
+  "heldOutKnownWinner": 254,
+  "splitAfterWeek": 201433,
+  "medianHumansPerArm": 3077,
+  "medianClickRate": 0.01257490493305397
+ },
+ "model": {
+  "lambda": 3,
+  "oofCorr": 0.22201640284304208,
+  "heldOutCorr": 0.24517863988008298,
+  "rankAccuracy": {
+   "value": 0.6190476190476191,
+   "n": 252,
+   "ci": [
+    0.5577273812627082,
+    0.6767928574686184
+   ]
+  }
+ },
+ "predictors": [
+  {
+   "key": "text",
+   "label": "Headline model (real stand-in)",
+   "illustrative": false,
+   "heldOutCorr": 0.24517863988008298,
+   "calibration": {
+    "intercept": -0.06436630145353274,
+    "slope": 1.763673530124106,
+    "residualSd": 0.45956023233420285,
+    "flatSd": 0.47556601969663337,
+    "corr": 0.22201640284304208,
+    "nTests": 986
+   },
+   "trust": 0.9,
+   "trustTable": [
+    {
+     "trust": 0.5,
+     "meanHumans": 2625.5749097472926,
+     "flippedMeanHumans": 2678.9825812274366,
+     "flatMeanHumans": 2647.440342960289
+    },
+    {
+     "trust": 0.75,
+     "meanHumans": 2617.768321299639,
+     "flippedMeanHumans": 2703.5083032490975,
+     "flatMeanHumans": 2647.440342960289
+    },
+    {
+     "trust": 0.9,
+     "meanHumans": 2614.6371841155233,
+     "flippedMeanHumans": 2717.7798736462096,
+     "flatMeanHumans": 2647.440342960289
+    }
+   ]
+  },
+  {
+   "key": "synth2",
+   "label": "Simulated predictor, noise 2x effect spread",
+   "illustrative": true,
+   "heldOutCorr": 0.4950118651516508,
+   "calibration": {
+    "intercept": -0.06171453399161164,
+    "slope": 0.20438234672095051,
+    "residualSd": 0.4181190251178364,
+    "flatSd": 0.47556601969663337,
+    "corr": 0.46154333560291455,
+    "nTests": 986
+   },
+   "trust": 0.9,
+   "trustTable": [
+    {
+     "trust": 0.5,
+     "meanHumans": 2584.2863718411554,
+     "flippedMeanHumans": 2734.461642599278,
+     "flatMeanHumans": 2647.440342960289
+    },
+    {
+     "trust": 0.75,
+     "meanHumans": 2565.3361010830326,
+     "flippedMeanHumans": 2794.1037906137185,
+     "flatMeanHumans": 2647.440342960289
+    },
+    {
+     "trust": 0.9,
+     "meanHumans": 2553.28059566787,
+     "flippedMeanHumans": 2845.4649819494584,
+     "flatMeanHumans": 2647.440342960289
+    }
+   ]
+  },
+  {
+   "key": "synth1",
+   "label": "Simulated predictor, noise 1x effect spread",
+   "illustrative": true,
+   "heldOutCorr": 0.7562273506456457,
+   "calibration": {
+    "intercept": -0.03565128693190406,
+    "slope": 0.5125162979850275,
+    "residualSd": 0.33128076656240857,
+    "flatSd": 0.47556601969663337,
+    "corr": 0.7113143088062305,
+    "nTests": 986
+   },
+   "trust": 0.5,
+   "trustTable": [
+    {
+     "trust": 0.5,
+     "meanHumans": 2488.7468411552345,
+     "flippedMeanHumans": 2804.3837545126353,
+     "flatMeanHumans": 2647.440342960289
+    },
+    {
+     "trust": 0.75,
+     "meanHumans": 2436.610379061372,
+     "flippedMeanHumans": 2921.9913357400724,
+     "flatMeanHumans": 2647.440342960289
+    },
+    {
+     "trust": 0.9,
+     "meanHumans": 2410.740072202166,
+     "flippedMeanHumans": 3038.0563176895307,
+     "flatMeanHumans": 2647.440342960289
+    }
+   ]
+  },
+  {
+   "key": "synth0.5",
+   "label": "Simulated predictor, noise 0.5x effect spread",
+   "illustrative": true,
+   "heldOutCorr": 0.9266696882266806,
+   "calibration": {
+    "intercept": -0.006681824896081941,
+    "slope": 0.7973573704673086,
+    "residualSd": 0.2076612589228446,
+    "flatSd": 0.47556601969663337,
+    "corr": 0.8977073771227343,
+    "nTests": 986
+   },
+   "trust": 0.5,
+   "trustTable": [
+    {
+     "trust": 0.5,
+     "meanHumans": 2374.571570397112,
+     "flippedMeanHumans": 2831.9722924187727,
+     "flatMeanHumans": 2647.440342960289
+    },
+    {
+     "trust": 0.75,
+     "meanHumans": 2295.896750902527,
+     "flippedMeanHumans": 2974.391606498195,
+     "flatMeanHumans": 2647.440342960289
+    },
+    {
+     "trust": 0.9,
+     "meanHumans": 2255.912635379061,
+     "flippedMeanHumans": 3115.683664259928,
+     "flatMeanHumans": 2647.440342960289
+    }
+   ]
+  },
+  {
+   "key": "oracle",
+   "label": "Oracle (the true effect)",
+   "illustrative": true,
+   "heldOutCorr": 1,
+   "calibration": {
+    "intercept": 0,
+    "slope": 1,
+    "residualSd": 0.02,
+    "flatSd": 0.47556601969663337,
+    "corr": 1,
+    "nTests": 986
+   },
+   "trust": 0.5,
+   "trustTable": [
+    {
+     "trust": 0.5,
+     "meanHumans": 2273.145306859206,
+     "flippedMeanHumans": 2837.131859205776,
+     "flatMeanHumans": 2647.440342960289
+    },
+    {
+     "trust": 0.75,
+     "meanHumans": 2162.2667870036103,
+     "flippedMeanHumans": 2981.7100180505413,
+     "flatMeanHumans": 2647.440342960289
+    },
+    {
+     "trust": 0.9,
+     "meanHumans": 2109.4770758122745,
+     "flippedMeanHumans": 3124.282310469314,
+     "flatMeanHumans": 2647.440342960289
+    }
+   ]
+  }
+ ],
+ "methods": [
+  {
+   "key": "flat",
+   "label": "Humans only, sequential",
+   "group": "main",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.007381687242798354,
+     "ci": [
+      0.006856995884773663,
+      0.007901234567901235
+     ]
+    },
+    "wrong": {
+     "value": 0.007381687242798354,
+     "ci": [
+      0.006856995884773663,
+      0.007901234567901235
+     ]
+    },
+    "covered": {
+     "value": 0.9926183127572017,
+     "ci": [
+      0.9920987654320987,
+      0.9931430041152264
+     ]
+    },
+    "meanHumans": 3528.7007150205764,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.4787992125984252,
+     "ci": [
+      0.4461220472440945,
+      0.5144291338582677
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9773228346456693,
+     "ci": [
+      0.9760236220472441,
+      0.9786811023622047
+     ]
+    },
+    "meanHumans": 2900.4837401574805,
+    "medianHumans": 2870,
+    "p90Humans": 4662
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.15492283950617283,
+     "ci": [
+      0.14049382716049383,
+      0.16925925925925925
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9868158436213992,
+     "ci": [
+      0.9861574074074074,
+      0.9874691358024691
+     ]
+    },
+    "meanHumans": 3297.4843724279835,
+    "medianHumans": 3037,
+    "p90Humans": 5145
+   }
+  },
+  {
+   "key": "boosted",
+   "label": "Prediction-boosted, sequential",
+   "group": "main",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.007613168724279836,
+     "ci": [
+      0.00705761316872428,
+      0.008143004115226338
+     ]
+    },
+    "wrong": {
+     "value": 0.007613168724279836,
+     "ci": [
+      0.00705761316872428,
+      0.008143004115226338
+     ]
+    },
+    "covered": {
+     "value": 0.9923868312757201,
+     "ci": [
+      0.9918569958847737,
+      0.9929423868312757
+     ]
+    },
+    "meanHumans": 3528.220118312757,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.49094488188976376,
+     "ci": [
+      0.4583267716535433,
+      0.5261220472440945
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9781692913385827,
+     "ci": [
+      0.9767716535433071,
+      0.9795669291338582
+     ]
+    },
+    "meanHumans": 2867.442559055118,
+    "medianHumans": 2850,
+    "p90Humans": 4636
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.15975308641975308,
+     "ci": [
+      0.1444187242798354,
+      0.1742798353909465
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9872633744855968,
+     "ci": [
+      0.9865792181069959,
+      0.9879166666666667
+     ]
+    },
+    "meanHumans": 3286.2115637860084,
+    "medianHumans": 3035,
+    "p90Humans": 5145
+   }
+  },
+  {
+   "key": "shuffled",
+   "label": "Boosted, prediction shuffled across tests",
+   "group": "stress",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.007597736625514403,
+     "ci": [
+      0.007021604938271605,
+      0.008112139917695473
+     ]
+    },
+    "wrong": {
+     "value": 0.007597736625514403,
+     "ci": [
+      0.007021604938271605,
+      0.008112139917695473
+     ]
+    },
+    "covered": {
+     "value": 0.9924022633744856,
+     "ci": [
+      0.9918878600823046,
+      0.9929783950617284
+     ]
+    },
+    "meanHumans": 3527.8804372427985,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.47903543307086616,
+     "ci": [
+      0.44653543307086613,
+      0.5152755905511811
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9775787401574804,
+     "ci": [
+      0.9761811023622047,
+      0.9789763779527559
+     ]
+    },
+    "meanHumans": 2901.916909448819,
+    "medianHumans": 2873,
+    "p90Humans": 4657
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.15563271604938272,
+     "ci": [
+      0.14051440329218107,
+      0.17021604938271606
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9869135802469136,
+     "ci": [
+      0.9862294238683128,
+      0.9876028806584363
+     ]
+    },
+    "meanHumans": 3296.51420781893,
+    "medianHumans": 3037,
+    "p90Humans": 5151
+   }
+  },
+  {
+   "key": "inverted",
+   "label": "Boosted, prediction sign inverted",
+   "group": "stress",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.0074794238683127574,
+     "ci": [
+      0.006934156378600823,
+      0.007998971193415638
+     ]
+    },
+    "wrong": {
+     "value": 0.0074794238683127574,
+     "ci": [
+      0.006934156378600823,
+      0.007998971193415638
+     ]
+    },
+    "covered": {
+     "value": 0.9925205761316872,
+     "ci": [
+      0.9920010288065844,
+      0.9930658436213992
+     ]
+    },
+    "meanHumans": 3528.5329732510286,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.45086614173228345,
+     "ci": [
+      0.41840551181102364,
+      0.4878937007874016
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9766732283464566,
+     "ci": [
+      0.9753543307086614,
+      0.9780511811023622
+     ]
+    },
+    "meanHumans": 2965.5685826771655,
+    "medianHumans": 2950,
+    "p90Humans": 4702
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.14501543209876544,
+     "ci": [
+      0.13079732510288067,
+      0.1591460905349794
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9862757201646091,
+     "ci": [
+      0.98559670781893,
+      0.9869855967078189
+     ]
+    },
+    "meanHumans": 3317.9690534979422,
+    "medianHumans": 3042,
+    "p90Humans": 5151
+   }
+  },
+  {
+   "key": "synth2",
+   "label": "Simulated predictor, noise 2x effect spread",
+   "group": "sweep",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.008112139917695473,
+     "ci": [
+      0.0075257201646090535,
+      0.008688271604938272
+     ]
+    },
+    "wrong": {
+     "value": 0.008112139917695473,
+     "ci": [
+      0.0075257201646090535,
+      0.008688271604938272
+     ]
+    },
+    "covered": {
+     "value": 0.9918878600823046,
+     "ci": [
+      0.9913117283950618,
+      0.9924742798353909
+     ]
+    },
+    "meanHumans": 3527.3672479423867,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.5222047244094489,
+     "ci": [
+      0.49025590551181103,
+      0.5576377952755905
+     ]
+    },
+    "wrong": {
+     "value": 0.00001968503937007874,
+     "ci": [
+      0,
+      0.00005905511811023622
+     ]
+    },
+    "covered": {
+     "value": 0.9804527559055118,
+     "ci": [
+      0.9789763779527559,
+      0.9818897637795275
+     ]
+    },
+    "meanHumans": 2792.672165354331,
+    "medianHumans": 2796,
+    "p90Humans": 4636
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.169809670781893,
+     "ci": [
+      0.1535133744855967,
+      0.18566872427983538
+     ]
+    },
+    "wrong": {
+     "value": 0.0000051440329218107,
+     "ci": [
+      0,
+      0.0000154320987654321
+     ]
+    },
+    "covered": {
+     "value": 0.9883384773662551,
+     "ci": [
+      0.9877057613168724,
+      0.9889866255144033
+     ]
+    },
+    "meanHumans": 3263.376517489712,
+    "medianHumans": 3033,
+    "p90Humans": 5145
+   }
+  },
+  {
+   "key": "synth2Inv",
+   "label": "Simulated predictor, noise 2x effect spread, inverted",
+   "group": "sweep",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.00801440329218107,
+     "ci": [
+      0.007422839506172839,
+      0.008611111111111111
+     ]
+    },
+    "wrong": {
+     "value": 0.00801440329218107,
+     "ci": [
+      0.007422839506172839,
+      0.008611111111111111
+     ]
+    },
+    "covered": {
+     "value": 0.9919855967078189,
+     "ci": [
+      0.9913888888888889,
+      0.9925771604938272
+     ]
+    },
+    "meanHumans": 3526.930267489712,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.38763779527559056,
+     "ci": [
+      0.3518897637795276,
+      0.42446850393700786
+     ]
+    },
+    "wrong": {
+     "value": 0.00001968503937007874,
+     "ci": [
+      0,
+      0.00005905511811023622
+     ]
+    },
+    "covered": {
+     "value": 0.9748818897637795,
+     "ci": [
+      0.9733267716535433,
+      0.9763976377952756
+     ]
+    },
+    "meanHumans": 3085.704783464567,
+    "medianHumans": 3006,
+    "p90Humans": 4863
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.12496399176954733,
+     "ci": [
+      0.11173353909465021,
+      0.1384567901234568
+     ]
+    },
+    "wrong": {
+     "value": 0.0000051440329218107,
+     "ci": [
+      0,
+      0.0000154320987654321
+     ]
+    },
+    "covered": {
+     "value": 0.9851748971193416,
+     "ci": [
+      0.9844084362139918,
+      0.9859465020576131
+     ]
+    },
+    "meanHumans": 3352.9791563786007,
+    "medianHumans": 3047,
+    "p90Humans": 5164
+   }
+  },
+  {
+   "key": "synth1",
+   "label": "Simulated predictor, noise 1x effect spread",
+   "group": "sweep",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.008024691358024692,
+     "ci": [
+      0.007453703703703704,
+      0.0086059670781893
+     ]
+    },
+    "wrong": {
+     "value": 0.008024691358024692,
+     "ci": [
+      0.007453703703703704,
+      0.0086059670781893
+     ]
+    },
+    "covered": {
+     "value": 0.9919753086419754,
+     "ci": [
+      0.9913940329218107,
+      0.9925462962962963
+     ]
+    },
+    "meanHumans": 3527.4228034979424,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.5560826771653543,
+     "ci": [
+      0.5253149606299212,
+      0.5897834645669291
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9826771653543307,
+     "ci": [
+      0.9814370078740158,
+      0.9839566929133858
+     ]
+    },
+    "meanHumans": 2702.651791338583,
+    "medianHumans": 2659,
+    "p90Humans": 4562
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.18037037037037038,
+     "ci": [
+      0.16380144032921812,
+      0.19633230452674896
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.989567901234568,
+     "ci": [
+      0.9889557613168725,
+      0.9901440329218107
+     ]
+    },
+    "meanHumans": 3238.299362139918,
+    "medianHumans": 3031,
+    "p90Humans": 5125
+   }
+  },
+  {
+   "key": "synth1Inv",
+   "label": "Simulated predictor, noise 1x effect spread, inverted",
+   "group": "sweep",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.00809156378600823,
+     "ci": [
+      0.007489711934156379,
+      0.008719135802469136
+     ]
+    },
+    "wrong": {
+     "value": 0.00809156378600823,
+     "ci": [
+      0.007489711934156379,
+      0.008719135802469136
+     ]
+    },
+    "covered": {
+     "value": 0.9919084362139917,
+     "ci": [
+      0.9912808641975308,
+      0.9925102880658436
+     ]
+    },
+    "meanHumans": 3526.9920730452677,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.4088976377952756,
+     "ci": [
+      0.3755511811023622,
+      0.4457283464566929
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9736220472440945,
+     "ci": [
+      0.9721850393700787,
+      0.9751771653543307
+     ]
+    },
+    "meanHumans": 3052.3052362204726,
+    "medianHumans": 2998,
+    "p90Humans": 4863
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.12886831275720165,
+     "ci": [
+      0.11550411522633745,
+      0.1426028806584362
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9848302469135802,
+     "ci": [
+      0.9840895061728395,
+      0.9856018518518519
+     ]
+    },
+    "meanHumans": 3348.102427983539,
+    "medianHumans": 3045,
+    "p90Humans": 5164
+   }
+  },
+  {
+   "key": "synth0.5",
+   "label": "Simulated predictor, noise 0.5x effect spread",
+   "group": "sweep",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.007880658436213992,
+     "ci": [
+      0.007294238683127572,
+      0.008477366255144033
+     ]
+    },
+    "wrong": {
+     "value": 0.007880658436213992,
+     "ci": [
+      0.007294238683127572,
+      0.008477366255144033
+     ]
+    },
+    "covered": {
+     "value": 0.992119341563786,
+     "ci": [
+      0.9915226337448559,
+      0.9927057613168724
+     ]
+    },
+    "meanHumans": 3527.7412654320988,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.6055708661417323,
+     "ci": [
+      0.5772834645669291,
+      0.6378149606299213
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9872047244094488,
+     "ci": [
+      0.9859842519685039,
+      0.9883464566929134
+     ]
+    },
+    "meanHumans": 2575.64,
+    "medianHumans": 2473,
+    "p90Humans": 4416
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.19460905349794239,
+     "ci": [
+      0.1765432098765432,
+      0.21137345679012345
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.992391975308642,
+     "ci": [
+      0.9918775720164609,
+      0.9928703703703704
+     ]
+    },
+    "meanHumans": 3207.469403292181,
+    "medianHumans": 3026,
+    "p90Humans": 5124
+   }
+  },
+  {
+   "key": "synth0.5Inv",
+   "label": "Simulated predictor, noise 0.5x effect spread, inverted",
+   "group": "sweep",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.007808641975308642,
+     "ci": [
+      0.00720164609053498,
+      0.008425925925925925
+     ]
+    },
+    "wrong": {
+     "value": 0.007808641975308642,
+     "ci": [
+      0.00720164609053498,
+      0.008425925925925925
+     ]
+    },
+    "covered": {
+     "value": 0.9921913580246914,
+     "ci": [
+      0.991574074074074,
+      0.992798353909465
+     ]
+    },
+    "meanHumans": 3527.6977211934154,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.39568897637795275,
+     "ci": [
+      0.36316929133858267,
+      0.4320472440944882
+     ]
+    },
+    "wrong": {
+     "value": 0.00001968503937007874,
+     "ci": [
+      0,
+      0.00005905511811023622
+     ]
+    },
+    "covered": {
+     "value": 0.972263779527559,
+     "ci": [
+      0.9706692913385827,
+      0.973740157480315
+     ]
+    },
+    "meanHumans": 3076.673937007874,
+    "medianHumans": 3005,
+    "p90Humans": 4868
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.12131172839506173,
+     "ci": [
+      0.10805555555555556,
+      0.13450617283950617
+     ]
+    },
+    "wrong": {
+     "value": 0.0000051440329218107,
+     "ci": [
+      0,
+      0.0000154320987654321
+     ]
+    },
+    "covered": {
+     "value": 0.9845576131687243,
+     "ci": [
+      0.9837139917695473,
+      0.9854115226337449
+     ]
+    },
+    "meanHumans": 3360.152237654321,
+    "medianHumans": 3047,
+    "p90Humans": 5166
+   }
+  },
+  {
+   "key": "oracle",
+   "label": "Oracle (the true effect)",
+   "group": "sweep",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.008266460905349795,
+     "ci": [
+      0.0075823045267489715,
+      0.008873456790123456
+     ]
+    },
+    "wrong": {
+     "value": 0.008266460905349795,
+     "ci": [
+      0.0075823045267489715,
+      0.008873456790123456
+     ]
+    },
+    "covered": {
+     "value": 0.9917335390946502,
+     "ci": [
+      0.9911265432098766,
+      0.992417695473251
+     ]
+    },
+    "meanHumans": 3527.1859310699588,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.6511811023622047,
+     "ci": [
+      0.625492125984252,
+      0.6800590551181103
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9897834645669291,
+     "ci": [
+      0.9888385826771654,
+      0.9907480314960629
+     ]
+    },
+    "meanHumans": 2458.8679527559057,
+    "medianHumans": 2269,
+    "p90Humans": 4258
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.2065895061728395,
+     "ci": [
+      0.18863168724279836,
+      0.22387860082304525
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0.9943621399176955,
+     "ci": [
+      0.9939763374485596,
+      0.9947633744855967
+     ]
+    },
+    "meanHumans": 3180.4588477366256,
+    "medianHumans": 3022,
+    "p90Humans": 5119
+   }
+  },
+  {
+   "key": "oracleInv",
+   "label": "Oracle (the true effect), inverted",
+   "group": "sweep",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.008132716049382717,
+     "ci": [
+      0.0074794238683127574,
+      0.008806584362139918
+     ]
+    },
+    "wrong": {
+     "value": 0.008132716049382717,
+     "ci": [
+      0.0074794238683127574,
+      0.008806584362139918
+     ]
+    },
+    "covered": {
+     "value": 0.9918672839506173,
+     "ci": [
+      0.9911934156378601,
+      0.9925205761316872
+     ]
+    },
+    "meanHumans": 3527.132175925926,
+    "medianHumans": 3076,
+    "p90Humans": 5387
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.3939763779527559,
+     "ci": [
+      0.36141732283464567,
+      0.43049212598425196
+     ]
+    },
+    "wrong": {
+     "value": 0.00001968503937007874,
+     "ci": [
+      0,
+      0.00005905511811023622
+     ]
+    },
+    "covered": {
+     "value": 0.9721456692913386,
+     "ci": [
+      0.9704921259842519,
+      0.9737795275590552
+     ]
+    },
+    "meanHumans": 3079.4454724409447,
+    "medianHumans": 3005,
+    "p90Humans": 4891
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.11962962962962963,
+     "ci": [
+      0.10633744855967078,
+      0.13290637860082305
+     ]
+    },
+    "wrong": {
+     "value": 0.0000051440329218107,
+     "ci": [
+      0,
+      0.0000154320987654321
+     ]
+    },
+    "covered": {
+     "value": 0.9841923868312757,
+     "ci": [
+      0.9833179012345679,
+      0.9850925925925926
+     ]
+    },
+    "meanHumans": 3362.5006995884773,
+    "medianHumans": 3048,
+    "p90Humans": 5166
+   }
+  },
+  {
+   "key": "fixed",
+   "label": "Humans only, fixed size (22,374/arm, capped)",
+   "group": "baseline",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.04904320987654321,
+     "ci": [
+      0.04808127572016461,
+      0.050061728395061726
+     ]
+    },
+    "wrong": {
+     "value": 0.04904320987654321,
+     "ci": [
+      0.04808127572016461,
+      0.050061728395061726
+     ]
+    },
+    "covered": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "meanHumans": 3541.4876543209875,
+    "medianHumans": 3077,
+    "p90Humans": 5393
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.7788188976377953,
+     "ci": [
+      0.7597834645669291,
+      0.8001968503937008
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "meanHumans": 3689.220472440945,
+    "medianHumans": 3144,
+    "p90Humans": 5474
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.33314300411522635,
+     "ci": [
+      0.3142232510288066,
+      0.3512962962962963
+     ]
+    },
+    "wrong": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "covered": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "meanHumans": 3541.4876543209875,
+    "medianHumans": 3077,
+    "p90Humans": 5393
+   }
+  },
+  {
+   "key": "peek",
+   "label": "Humans only, z-test peeking every 100",
+   "group": "baseline",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.24757201646090535,
+     "ci": [
+      0.24425411522633744,
+      0.2508281893004115
+     ]
+    },
+    "wrong": {
+     "value": 0.24757201646090535,
+     "ci": [
+      0.24425411522633744,
+      0.2508281893004115
+     ]
+    },
+    "covered": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "meanHumans": 2914.161203703704,
+    "medianHumans": 3000,
+    "p90Humans": 5087
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.8626574803149606,
+     "ci": [
+      0.8500196850393701,
+      0.8761417322834646
+     ]
+    },
+    "wrong": {
+     "value": 0.008385826771653544,
+     "ci": [
+      0.007244094488188977,
+      0.00954724409448819
+     ]
+    },
+    "covered": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "meanHumans": 1526.343720472441,
+    "medianHumans": 1100,
+    "p90Humans": 3200
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.5030812757201646,
+     "ci": [
+      0.48690329218107,
+      0.5187705761316872
+     ]
+    },
+    "wrong": {
+     "value": 0.002191358024691358,
+     "ci": [
+      0.001831275720164609,
+      0.0026080246913580247
+     ]
+    },
+    "covered": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "meanHumans": 2354.0377726337447,
+    "medianHumans": 2222,
+    "p90Humans": 4361
+   }
+  },
+  {
+   "key": "simOnly",
+   "label": "Simulation only (ship the predicted winner)",
+   "group": "baseline",
+   "aa": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.9845679012345679,
+     "ci": [
+      0.9763374485596708,
+      0.9917695473251029
+     ]
+    },
+    "wrong": {
+     "value": 0.9845679012345679,
+     "ci": [
+      0.9763374485596708,
+      0.9917695473251029
+     ]
+    },
+    "covered": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "meanHumans": 0,
+    "medianHumans": 0,
+    "p90Humans": 0
+   },
+   "abKnown": {
+    "runs": 50800,
+    "tests": 254,
+    "decided": {
+     "value": 0.9921259842519685,
+     "ci": [
+      0.9803149606299213,
+      1
+     ]
+    },
+    "wrong": {
+     "value": 0.3779527559055118,
+     "ci": [
+      0.3228346456692913,
+      0.43700787401574803
+     ]
+    },
+    "covered": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "meanHumans": 0,
+    "medianHumans": 0,
+    "p90Humans": 0
+   },
+   "abAll": {
+    "runs": 194400,
+    "tests": 972,
+    "decided": {
+     "value": 0.9845679012345679,
+     "ci": [
+      0.9763374485596708,
+      0.9917695473251029
+     ]
+    },
+    "wrong": {
+     "value": 0.09876543209876543,
+     "ci": [
+      0.08024691358024691,
+      0.11728395061728394
+     ]
+    },
+    "covered": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "meanHumans": 0,
+    "medianHumans": 0,
+    "p90Humans": 0
+   }
+  }
+ ],
+ "savings": {
+  "flat": {
+   "knownWinner": {
+    "value": 1,
+    "ci": [
+     1,
+     1
+    ]
+   },
+   "all": {
+    "value": 1,
+    "ci": [
+     1,
+     1
+    ]
+   }
+  },
+  "boosted": {
+   "knownWinner": {
+    "value": 0.9886083894748645,
+    "ci": [
+     0.9825881590478146,
+     0.9948349277790505
+    ]
+   },
+   "all": {
+    "value": 0.9965813913369133,
+    "ci": [
+     0.995110024354368,
+     0.9979271368753125
+    ]
+   }
+  },
+  "shuffled": {
+   "knownWinner": {
+    "value": 1.0004941138857275,
+    "ci": [
+     0.9950683982636471,
+     1.0065838978229593
+    ]
+   },
+   "all": {
+    "value": 0.9997057864421843,
+    "ci": [
+     0.9982582923309079,
+     1.0012346336622633
+    ]
+   }
+  },
+  "inverted": {
+   "knownWinner": {
+    "value": 1.022439306112487,
+    "ci": [
+     1.0157019074169644,
+     1.0291019434021984
+    ]
+   },
+   "all": {
+    "value": 1.0062122147541448,
+    "ci": [
+     1.00474535162921,
+     1.0077646616907883
+    ]
+   }
+  },
+  "synth2": {
+   "knownWinner": {
+    "value": 0.9628297951440004,
+    "ci": [
+     0.9528650167623258,
+     0.9724220168882164
+    ]
+   },
+   "all": {
+    "value": 0.9896564013393163,
+    "ci": [
+     0.9872060772786238,
+     0.9920698470036935
+    ]
+   }
+  },
+  "synth2Inv": {
+   "knownWinner": {
+    "value": 1.0638586732077422,
+    "ci": [
+     1.0536827427984008,
+     1.0739713088353493
+    ]
+   },
+   "all": {
+    "value": 1.0168294304636099,
+    "ci": [
+     1.0141890852249065,
+     1.0195909130965894
+    ]
+   }
+  },
+  "synth1": {
+   "knownWinner": {
+    "value": 0.9317934639384821,
+    "ci": [
+     0.9225135871940497,
+     0.9413715087132428
+    ]
+   },
+   "all": {
+    "value": 0.9820514660257549,
+    "ci": [
+     0.9792695083739069,
+     0.984864450194561
+    ]
+   }
+  },
+  "synth1Inv": {
+   "knownWinner": {
+    "value": 1.052343508760628,
+    "ci": [
+     1.0479905542938626,
+     1.0568929097298234
+    ]
+   },
+   "all": {
+    "value": 1.015350506579743,
+    "ci": [
+     1.0136772177718785,
+     1.0170585347141357
+    ]
+   }
+  },
+  "synth0.5": {
+   "knownWinner": {
+    "value": 0.8880035989652392,
+    "ci": [
+     0.8759274392459487,
+     0.8995108325015159
+    ]
+   },
+   "all": {
+    "value": 0.9727019269936605,
+    "ci": [
+     0.9690297269424907,
+     0.9765631571226902
+    ]
+   }
+  },
+  "synth0.5Inv": {
+   "knownWinner": {
+    "value": 1.0607451075870633,
+    "ci": [
+     1.0565736637177876,
+     1.0653959314638122
+    ]
+   },
+   "all": {
+    "value": 1.019004749726894,
+    "ci": [
+     1.01728882213788,
+     1.0207668238929013
+    ]
+   }
+  },
+  "oracle": {
+   "knownWinner": {
+    "value": 0.8477440913433297,
+    "ci": [
+     0.835906634809707,
+     0.8583525845779163
+    ]
+   },
+   "all": {
+    "value": 0.9645106658670256,
+    "ci": [
+     0.9601451889072213,
+     0.9688404439958884
+    ]
+   }
+  },
+  "oracleInv": {
+   "knownWinner": {
+    "value": 1.061700650069408,
+    "ci": [
+     1.0574219016684476,
+     1.066413058221325
+    ]
+   },
+   "all": {
+    "value": 1.0197169477751373,
+    "ci": [
+     1.0179541943764243,
+     1.021515275487656
+    ]
+   }
+  }
+ },
+ "medianCis": {
+  "flat": [
+   2790,
+   2993
+  ],
+  "boosted": [
+   2754,
+   2982
+  ],
+  "fixed": [
+   3058,
+   3513
+  ]
+ },
+ "misses": {
+  "slowest": [
+   {
+    "id": "542062809d99f11428000079",
+    "week": 201438,
+    "headlineA": "A Little Girl Killed Three Monkeys. Several Boys Were Impressed.",
+    "headlineB": "Grownups Are Doing A Pretty Awful Job At Gender Equality. Can Some Tweenage Wizards Do Better?",
+    "rateA": 0.009136212624584718,
+    "rateB": 0.014022435897435898,
+    "cap": 7224,
+    "psiTrue": 0.4333561603979028,
+    "predPsi": -0.10531821634561084,
+    "priorMean": -0.25011325186217054,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "B",
+    "extraHumans": 458
+   },
+   {
+    "id": "5451a9f34b3f9786f8000001",
+    "week": 201443,
+    "headlineA": "There's No Better Reminder To Live In The Moment Than This Catchy Music Video With Ingrid Michaelson",
+    "headlineB": "This Song Will Get Stuck In Your Head. And With A Music Video Like This? That's Not A Bad Thing.",
+    "rateA": 0.004024982650936849,
+    "rateB": 0.011259382819015847,
+    "cap": 7194,
+    "psiTrue": 1.0359713536910808,
+    "predPsi": -0.09530397512249561,
+    "priorMean": -0.23245139969268452,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "B",
+    "extraHumans": 438
+   },
+   {
+    "id": "542dbad5d3047bdd11000073",
+    "week": 201439,
+    "headlineA": "3 Solutions To The Death Problem. No Promises, But I Think #3 Has Potential",
+    "headlineB": "3 Reasons We Don't All Go Insane Worrying That We're Going To Die Someday",
+    "rateA": 0.0055307760927743085,
+    "rateB": 0.010643959552953698,
+    "cap": 5605,
+    "psiTrue": 0.6598192893892945,
+    "predPsi": -0.07519955161003397,
+    "priorMean": -0.19699376010535125,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "B",
+    "extraHumans": 338
+   },
+   {
+    "id": "54355377fc61e21543000028",
+    "week": 201440,
+    "headlineA": "When You Realize What The Fashion World Means By 'Not My Aesthetic', It's Quite Ugly",
+    "headlineB": "The Code Word The Fashion Industry Uses To Justify This Nasty Practice",
+    "rateA": 0.013793103448275862,
+    "rateB": 0.02532261991721451,
+    "cap": 4060,
+    "psiTrue": 0.6192889898487604,
+    "predPsi": -0.08095743055737745,
+    "priorMean": -0.20714877879443977,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "B",
+    "extraHumans": 294
+   },
+   {
+    "id": "5449716d6f0fb31d7e0000b8",
+    "week": 201442,
+    "headlineA": "The Frustrating World Of How Rich Kids Don't Even Need To Try",
+    "headlineB": "This Chart Proves That Getting A College Degree Is Not The One Key To Success",
+    "rateA": 0.00566313481914505,
+    "rateB": 0.001816860465116279,
+    "cap": 5474,
+    "psiTrue": -1.1407283197121192,
+    "predPsi": 0.10489184842966043,
+    "priorMean": 0.12062867514764912,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "A",
+    "extraHumans": 288
+   }
+  ],
+  "aaFalseWinners": [
+   {
+    "id": "5435421da26432f3d700002b",
+    "week": 201440,
+    "headlineA": "A Woman Asks A Random Dude Whether His Bulge Is Real To Show How Ridiculous Some Men's Behavior Is",
+    "headlineB": "She Catcalls A Random Guy About His Package To Make A Point About Street Harassment",
+    "rateA": 0.02904162633107454,
+    "rateB": 0.022578295702840496,
+    "cap": 4119,
+    "psiTrue": -0.2583757067467003,
+    "predPsi": 0.057442322089651734,
+    "priorMean": 0.03694320152484924,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": null,
+    "falseWinnerRate": 0.055
+   },
+   {
+    "id": "5433e3b6d2cea786b800001a",
+    "week": 201440,
+    "headlineA": "Their Stories Made My Skin Crawl, Heart Sink, And Blood Boil. They're *Just* Kids.",
+    "headlineB": "Their Stories Made My Heart Sink And Blood Boil. They're *Just* Kids.",
+    "rateA": 0.01618277010947168,
+    "rateB": 0.015278838808250574,
+    "cap": 3927,
+    "psiTrue": -0.05839669431958949,
+    "predPsi": 0.0030399243681339255,
+    "priorMean": -0.05900486731187569,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": null,
+    "falseWinnerRate": 0.045
+   },
+   {
+    "id": "545fee5adba561d1c000001d",
+    "week": 201509,
+    "headlineA": "10 interesting facts about Iran you probably won’t hear on the news",
+    "headlineB": "A president once called it part of the ‘Axis of Evil,’ but how much do we really know about it?",
+    "rateA": 0.013322884012539185,
+    "rateB": 0.0024028834601521826,
+    "cap": 2497,
+    "psiTrue": -1.7238203560459944,
+    "predPsi": -0.1475436594224217,
+    "priorMean": -0.324585148114504,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "A",
+    "falseWinnerRate": 0.045
+   },
+   {
+    "id": "5409b0c7c994ef29a500006f",
+    "week": 201435,
+    "headlineA": "This Famous And Recently Humiliated Woman Has An Amazing Reflection On Why We Do This To Each Other",
+    "headlineB": "This Famous And Recently Violated Woman Has An Amazing Reflection On Why We Do This To Each Other",
+    "rateA": 0.029825548677546426,
+    "rateB": 0.021207177814029365,
+    "cap": 3554,
+    "psiTrue": -0.3498697600830929,
+    "predPsi": 0,
+    "priorMean": -0.06436630145353274,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "A",
+    "falseWinnerRate": 0.04
+   },
+   {
+    "id": "540fbc311aec806301000022",
+    "week": 201436,
+    "headlineA": "For Some, It’s No Sex Before Marriage. For Them, It’s Just No Sex.",
+    "headlineB": "5 People Who Say That Living A Sexless Life Is A Totally Cool Life, And They Actually Mean It",
+    "rateA": 0.01419457735247209,
+    "rateB": 0.009643674403399805,
+    "cap": 6118,
+    "psiTrue": -0.391163625112136,
+    "predPsi": 0.04467778805537756,
+    "priorMean": 0.014430730724231622,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "A",
+    "falseWinnerRate": 0.04
+   }
+  ],
+  "undercovered": [
+   {
+    "id": "54355377fc61e21543000028",
+    "week": 201440,
+    "headlineA": "When You Realize What The Fashion World Means By 'Not My Aesthetic', It's Quite Ugly",
+    "headlineB": "The Code Word The Fashion Industry Uses To Justify This Nasty Practice",
+    "rateA": 0.013793103448275862,
+    "rateB": 0.02532261991721451,
+    "cap": 4060,
+    "psiTrue": 0.6192889898487604,
+    "predPsi": -0.08095743055737745,
+    "priorMean": -0.20714877879443977,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "B",
+    "coverage": 0.935
+   },
+   {
+    "id": "55256b59313437002cf00000",
+    "week": 201514,
+    "headlineA": "Her parents think being gay is against nature. Her poem explains why her culture shaped it that way.<span></span>",
+    "headlineB": "Her verses reveal India's homophobia on both a national scale and a personal one. <span></span>",
+    "rateA": 0.011984659635666348,
+    "rateB": 0.003952569169960474,
+    "cap": 2024,
+    "psiTrue": -1.1173583314891653,
+    "predPsi": 0.018987702460896524,
+    "priorMean": -0.030878193225377194,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "A",
+    "coverage": 0.94
+   },
+   {
+    "id": "54515eaed380d84c27000029",
+    "week": 201443,
+    "headlineA": "Mommy, Why Is The Sky Blue? With Little Red, Yellow, Blue And Green Balls?",
+    "headlineB": "A Plane Glides Into View, Roars Overhead, And — BAM — A Million Wildflowers!",
+    "rateA": 0.008716323296354992,
+    "rateB": 0.004607046070460705,
+    "cap": 3690,
+    "psiTrue": -0.6417474640949106,
+    "predPsi": 0.08368067380967911,
+    "priorMean": 0.08321908792754786,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "A",
+    "coverage": 0.945
+   },
+   {
+    "id": "5419ed6f3088cfcf1f0000c0",
+    "week": 201437,
+    "headlineA": "A Teen Came Out To His Mom But She Had A Surprise Of Her Own To Share",
+    "headlineB": "Coming Out Can Be Hard, But It's Less Hard When Your Mom Responds Like This Kid's Did",
+    "rateA": 0.1093969144460028,
+    "rateB": 0.05522319374137138,
+    "cap": 6417,
+    "psiTrue": -0.7426495020337875,
+    "predPsi": -0.08546628482863644,
+    "priorMean": -0.21510092572384631,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "A",
+    "coverage": 0.95
+   },
+   {
+    "id": "543c53111ca6b8590800000d",
+    "week": 201441,
+    "headlineA": "8 Ugly Facts About How The Fashion Industry Creates Beauty",
+    "headlineB": "They Often Look Like They Don't Have A Care In The World, But Now I Know Better",
+    "rateA": 0.026289517470881863,
+    "rateB": 0.011650485436893204,
+    "cap": 3005,
+    "psiTrue": -0.8287448182094197,
+    "predPsi": 0.012167063585370194,
+    "priorMean": -0.04290757346867843,
+    "priorSd": 0.45956023233420285,
+    "knownWinner": "A",
+    "coverage": 0.95
+   }
+  ]
+ },
+ "forecast": {
+  "start": {
+   "n": 972,
+   "bins": [
+    {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 333,
+     "predicted": 0.04012012012012013,
+     "observed": 0.09009009009009009,
+     "ci": [
+      0.06383408208056213,
+      0.12569561252475045
+     ]
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 282,
+     "predicted": 0.14897163120567386,
+     "observed": 0.12411347517730496,
+     "ci": [
+      0.0906102095028172,
+      0.16771991211545453
+     ]
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.4,
+     "n": 321,
+     "predicted": 0.27348909657320886,
+     "observed": 0.21806853582554517,
+     "ci": [
+      0.17637411089232619,
+      0.2664310019245439
+     ]
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.6,
+     "n": 35,
+     "predicted": 0.4391428571428573,
+     "observed": 0.42857142857142855,
+     "ci": [
+      0.2798456817718068,
+      0.5914258885602508
+     ]
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.8,
+     "n": 1,
+     "predicted": 0.6933333333333334,
+     "observed": 1,
+     "ci": [
+      0.20654931437723745,
+      1
+     ]
+    }
+   ],
+   "brier": 0.1259036694101512,
+   "brierBaseline": 0.13121623566868132,
+   "interval80": {
+    "value": 0.9166666666666666,
+    "ci": [
+     0.8976080566986724,
+     0.932444809654112
+    ]
+   },
+   "medianPairs": [
+    [
+     1323,
+     384
+    ],
+    [
+     2538,
+     938
+    ],
+    [
+     2817,
+     2323
+    ]
+   ]
+  },
+  "quarter": {
+   "n": 954,
+   "bins": [
+    {
+     "lo": 0,
+     "hi": 0.1,
+     "n": 588,
+     "predicted": 0.03277777777777782,
+     "observed": 0.04081632653061224,
+     "ci": [
+      0.027579603864643483,
+      0.06001388599325468
+     ]
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 150,
+     "predicted": 0.13726666666666662,
+     "observed": 0.14666666666666667,
+     "ci": [
+      0.0988943721258812,
+      0.2120846005608929
+     ]
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.4,
+     "n": 111,
+     "predicted": 0.2842342342342342,
+     "observed": 0.24324324324324326,
+     "ci": [
+      0.17289431837194297,
+      0.33076924890304243
+     ]
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.6,
+     "n": 50,
+     "predicted": 0.48826666666666674,
+     "observed": 0.46,
+     "ci": [
+      0.3296965219222435,
+      0.5960112860084253
+     ]
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.8,
+     "n": 29,
+     "predicted": 0.6944827586206895,
+     "observed": 0.5172413793103449,
+     "ci": [
+      0.34431021881994717,
+      0.6861390984731652
+     ]
+    },
+    {
+     "lo": 0.8,
+     "hi": 1,
+     "n": 26,
+     "predicted": 0.8812820512820513,
+     "observed": 0.8461538461538461,
+     "ci": [
+      0.6646880067178652,
+      0.9384996627642165
+     ]
+    }
+   ],
+   "brier": 0.08996990449569073,
+   "brierBaseline": 0.11997701391910731,
+   "interval80": {
+    "value": 0.9381551362683438,
+    "ci": [
+     0.921042783675334,
+     0.9517530138977771
+    ]
+   },
+   "medianPairs": [
+    [
+     1116,
+     1422
+    ],
+    [
+     1204,
+     1321
+    ],
+    [
+     2196,
+     1971
+    ],
+    [
+     313,
+     120
+    ],
+    [
+     2032,
+     595
+    ],
+    [
+     3005,
+     1765
+    ],
+    [
+     1482,
+     1426
+    ],
+    [
+     2121,
+     1870
+    ],
+    [
+     2079,
+     1645
+    ],
+    [
+     663,
+     1711
+    ],
+    [
+     1427,
+     1121
+    ],
+    [
+     1200,
+     1338
+    ],
+    [
+     739,
+     2138
+    ],
+    [
+     3243,
+     780
+    ],
+    [
+     4654,
+     1215
+    ],
+    [
+     1242,
+     299
+    ],
+    [
+     1083,
+     375
+    ],
+    [
+     37,
+     43
+    ],
+    [
+     793,
+     201
+    ],
+    [
+     416,
+     707
+    ],
+    [
+     3032,
+     1701
+    ],
+    [
+     996,
+     744
+    ],
+    [
+     1368,
+     793
+    ],
+    [
+     212,
+     206
+    ],
+    [
+     1660,
+     777
+    ],
+    [
+     2157,
+     594
+    ],
+    [
+     382,
+     149
+    ],
+    [
+     359,
+     195
+    ],
+    [
+     59,
+     20
+    ],
+    [
+     171,
+     170
+    ],
+    [
+     1805,
+     1581
+    ],
+    [
+     172,
+     74
+    ],
+    [
+     139,
+     83
+    ],
+    [
+     736,
+     1036
+    ],
+    [
+     2743,
+     2269
+    ],
+    [
+     2441,
+     367
+    ],
+    [
+     525,
+     396
+    ],
+    [
+     2107,
+     1894
+    ],
+    [
+     1894,
+     698
+    ],
+    [
+     2278,
+     768
+    ],
+    [
+     827,
+     2010
+    ],
+    [
+     430,
+     265
+    ],
+    [
+     483,
+     1014
+    ],
+    [
+     393,
+     119
+    ],
+    [
+     1800,
+     664
+    ],
+    [
+     891,
+     157
+    ],
+    [
+     382,
+     377
+    ],
+    [
+     415,
+     110
+    ]
+   ]
+  }
+ }
+}

@@ -1,47 +1,44 @@
-# Anchored verdicts for simulated A/B tests
+# Prior-boosted A/B verdicts for Vectorial
 
-A verdict engine that turns a simulated A/B result plus a small human slice into a lift estimate with a 90% interval that stays valid however biased the simulator is. It also says how many humans the simulation was worth, and how many more you need. Unofficial demo for [Vectorial](https://runvectorial.com), built only from public information.
+A verdict engine that starts a human A/B test from a simulated prediction, stops as soon as the humans settle it, and keeps the false-winner rate at or below 5% however wrong the prediction is. Unofficial demo for [Vectorial](https://runvectorial.com), built only from public information.
 
-**The problem.** Vectorial runs [A/B testing simulations before a traffic split](https://runvectorial.com/release-notes) and has a Prolific integration to "ground, benchmark and calibrate SAPIENS". Buyers keep hearing that synthetic verdicts are biased: Spotify's LLM panels [recovered only 39% of the human effect](https://engineering.atspotify.com/2026/8/when-can-llms-replace-humans-in-a-b-tests/), and NN/g says to [treat synthetic findings as a starting point rather than as evidence](https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/). A confidence flag doesn't say how far to trust a winner, or how many people would settle it.
+**The problem.** Vectorial's [A/B testing simulation](https://runvectorial.com/release-notes) picks "the likely winner before a traffic split", and its Prolific integration lets teams "anchor, benchmark, and calibrate SAPIENS" with real panels. But nothing turns the two into a verdict: NN/g's point that [research with synthetic users is still not user research](https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/) leaves teams choosing between ignoring the prediction and trusting it blindly, with no "you need N more humans" answer.
 
-**What the demo shows** (2,028 held-out [Upworthy](https://upworthy.natematias.com) headline tests × 4 human budgets × 200 resamples; 95% bootstrap intervals over tests are in `results/eval.json`):
+**What the demo shows** (972 held-out [Upworthy](https://upworthy.natematias.com) headline tests, 200 seeded replays each, A/B and A/A; 95% cluster-bootstrap intervals in `results/metrics.json`):
 
-| | Synthetic only (2,000 sim users/arm) | Anchored (this engine) |
-|---|---|---|
-| Coverage of the true lift, 90% target | 40–79% depending on simulator | 90.0–98.8% for all 5 simulators, all budgets |
-| Confidently wrong calls (interval excludes 0 on the wrong side) | 3–41% | 0.2–2.1% (humans alone: 0.2–1.2%) |
-| Effective humans, good simulator, 50 / 200 / 1,000 / 5,000 per arm | n/a | 1.64× / 1.58× / 1.44× / 1.23× |
-| Right winner at 200 humans/arm (good simulator) | 74% | 79% (humans alone 63%) |
+| | False winner (A/A) | Wrong winner | Verdict within budget | Humans/arm |
+|---|---|---|---|---|
+| Ship the simulated winner | 98.5% | 37.8% | 99% | 0 |
+| z-test, checked every 100 humans | 24.8% | 0.8% | 86% | 1,526 |
+| z-test, fixed size (capped at real traffic) | 4.9% | 0% | 78% | 3,689 |
+| Sequential, humans only | 0.7% | 0% | 48% | 2,900 |
+| **Sequential, from the prediction** | **0.8%** | **0%** | **49%** | **2,867** |
 
-A simulator that passed calibration and then flipped on new tests (`drifted`) still gets 90.0% coverage. It costs width (0.88× at 5,000/arm), and the conflict flag fires on 21% of its tests, against about 1% for a well-behaved simulator. The planner's plans reached their ±0.3 pp target 90–93% of the time (79% when drifted). Paired mode (PPI++, labelled synthetic population, 200 humans per arm) stays at 90–92% coverage and gives 1.40× effective humans when twins correlate 0.56 with their person. Misses: with the good simulator at 1,000 humans per arm, no single test is covered less than 83% of the time (the five worst are listed under `misses` in `results/eval.json`); these are tests whose true lift sits just outside a short, prior-centred interval.
+The headline model standing in for SAPIENS is weak (correlation 0.25 with the true effect), so it saves only 1.1% of humans (0.5–1.7%). With predictors of known quality the saving grows: 3.7% at correlation 0.50, 6.8% at 0.76, 11.2% at 0.93, 15.2% for an oracle, and verdicts within budget rise from 48% to 56% (0.76) and 65% (oracle). Flipping the prediction's sign costs 2–6% more humans. Every prior, including shuffled and flipped ones, keeps A/A false winners at 0.7–0.8% and interval coverage at 98.4–99.4%. The "humans still needed" forecast is calibrated (Brier 0.090 after a quarter of the budget, against 0.120 for the base rate). Misses: the tests where the prediction cost most are listed on the page and in `misses`.
 
-**Run it.** `npm install && npm run dev`, then open the printed URL. Results are committed, so it runs offline with no keys.
-Rebuild every number: `npm run eval` (about 5 minutes, Python 3.12+ stdlib only). Checks: `npm run check` (unit tests, a 150-test eval subset, UI build).
-One verdict from your own numbers: `cd engine && python3 -m verdict.cli --human 4/200 9/200 --sim 0.021 0.028 --half-width 0.005`
+**Run it.** `npm install && npm run dev`. Results are committed; it runs offline with no keys (Node 23.6+).
+`npm run eval` rebuilds every number (about 20 s). `npm run check` runs the unit tests, a 40-seed eval that asserts the claims, and the UI build.
+One verdict from your own panel: `npm run verdict -- data/sample-panel.csv --pred-a 0.031 --pred-b 0.036 --budget 4000`
 
-## How it works (`engine/verdict/`)
+## How it works (`engine/src/`)
 
-- `fab.py`: the interval. The simulation gives a prior guess for the lift, N(mu, tau²); the human slice gives y ~ N(theta, sigma²). A Bayesian interval is only right if the prior is. The FAB interval (Pratt 1963; Yu & Hoff 2018) uses the prior only to decide where to spend the 10% error, so coverage is exactly 90% for every true lift. A good prior makes it shorter; a wrong one makes it longer, never wrong. Endpoints come from one monotone root-find each.
-- `calibrate.py`: back-test on past tests. It fits true lift = beta × simulated lift (beta undoes attenuation: 39% becomes beta ≈ 1.8) and the error scale tau. The text model is cross-fitted, so the back-test never sees its own training data.
-- `flag.py`: falsification flag. Prior-predictive z = (y − mu) / sqrt(sigma² + tau²), flagged at p < 1%, plus a sign check against the human-only interval.
-- `planner.py`: humans still needed. It integrates the interval width over the predictive distribution of the final estimate, plans on a pessimistic click rate, and returns the smallest n with 90% assurance.
-- `ppi.py`: PPI++ with per-arm power tuning, λ* = Cov(Y,f) / ((1 + n/N) Var f), clipped to [0, 1]. For when each human has a simulated twin.
-- `simulators.py`, `textmodel.py`: stand-ins. `good` (truth + noise, corr 0.71), `attenuated` (39% of effect), `text` (TF-IDF + ridge by conjugate gradients, trained on the exploratory split only, corr 0.24), `noise`, `drifted`.
-- `evaluate.py`, `paired.py`, `examples.py`: the evaluation and the data behind the page. Tests are in `tests/` (`python3 -m unittest discover -s tests`).
-
-One finding shaped the design. With aggregate counts, no always-valid interval can be shorter than ±z(0.90)σ, so a simulation is worth at most 1.65× the humans. PPI++ needs per-person predictions; on aggregate data it reduces exactly to the human-only test. Bigger savings need SAPIENS twins of the actual Prolific respondents.
+- `eprocess.ts`: pair the i-th human of each arm. Among pairs where exactly one converted, P(B converted) = θ = expit(log odds ratio), and θ = 1/2 exactly when the rates are equal, with no normal approximation. A Beta-mixture likelihood ratio against θ = 1/2 is a nonnegative martingale under the null for *any* fixed prior, so by Ville's inequality the chance it ever reaches 20 is at most 5%, however often you look. Inverting it gives an anytime-valid confidence sequence. O(1) update per human.
+- `prior.ts`: the prediction becomes N(a + b·predicted, τ²) on the log odds ratio (a, b, τ fitted on past tests), moment-matched to a Beta. The engine mixes it with the humans-only prior: the e-value is always at least (1 − trust) times the humans-only one, which bounds what a wrong prediction can cost.
+- `forecast.ts`: humans still needed. Simulates the rest of the test from the current state, with empirical-Bayes draws of the effect (prediction + past residuals) reweighted by the data so far.
+- `replay.ts`, `stream.ts`: seeded visitor streams that jump between pairs with a conversion (exact geometric gaps); every method sees the same humans.
+- `textmodel.ts`: the SAPIENS stand-in, TF-IDF + ridge (conjugate gradients) on within-test centred logit click rate.
+- `engine/scripts/evaluate.ts`: split by week (986 calibration tests before 2014-w33, 972 held out), 5-fold cross-fitted model, calibration, trust choice (fewest humans on calibration tests with a winner, subject to a flipped prediction costing at most 10% more), replay, forecast check. Tests: `engine/test/` (vitest, including Monte Carlo checks that the e-process stays valid under confidently wrong priors).
 
 ## How it would plug into Vectorial
 
-After an A/B simulation, pass the per-variant predicted conversion (the mean over personas) and whatever human data exists (a Prolific panel or a 1–5% traffic slice). Show the anchored interval, "worth N humans", the conflict flag and "recruit N more" next to the synthetic winner. Calibrate once per product area from past A/B results; the customer back-tests Vectorial already offers are exactly that. If the Prolific panel is simulated person by person, switch to paired mode (`ppi.py`).
+After an A/B simulation, pass SAPIENS's predicted conversion per variant as the prior, then stream Prolific responses or a live traffic slice into the test (`PairBuffer`). Show the verdict, the interval and "humans still needed" next to the simulated winner. Fit the calibration once per product area from back-tests where both a simulation and a human result exist.
 
 ## Limits
 
-- `good` and `attenuated` are built from the true rates plus noise, to show what a calibrated SAPIENS would give. Only the text model is a real predictor.
-- Truth is each headline's full-traffic CTR in the archive (about 3,000 views per arm), itself an estimate.
-- Headline click-through is not Vectorial's use case (landing pages, ads, onboarding). The method carries over; the numbers won't.
-- The point estimate leans toward the simulation (forced-choice accuracy drops when drifted); the interval and flag are what's protected.
-- The paired-mode results use a labelled synthetic population (`paired.py` explains how it is generated), not Prolific data. At 50 humans per arm PPI++ dips to 87–88% coverage (λ is estimated from very few people).
-- No model API calls were needed; nothing here uses Vectorial's code, data or branding.
+- The stand-in is a weak text model; the stronger predictors are the truth plus noise, to show the trend, not a claim about SAPIENS.
+- Headline clicks (~1.3%, ~3,000 visitors per arm), not product flows; the guarantee carries over to any yes/no outcome, the savings won't.
+- Truth is each headline's full-traffic rate in the archive, itself an estimate. Validity needs random assignment.
+- Anytime validity costs power: if you always run to the full budget, the fixed-size test decides more often.
+- The start-of-test forecast assumes you know variant A's current conversion rate. Its 80% range is a little wide (held 92–94%).
 
-Data: The Upworthy Research Archive, Matias, Munger, Le Quere and Ebersole, *Scientific Data* 2021, [doi:10.1038/s41597-021-00934-7](https://doi.org/10.1038/s41597-021-00934-7), CC BY 4.0 (see `data/ATTRIBUTION.md`). Code: MIT.
+Data: The Upworthy Research Archive, Matias, Munger, Le Quere and Ebersole, *Scientific Data* 2021, [doi:10.1038/s41597-021-00934-7](https://doi.org/10.1038/s41597-021-00934-7), CC BY 4.0 (see `data/ATTRIBUTION.md`). Code: MIT. Nothing here uses Vectorial's code, data or branding; no model API calls were made.
